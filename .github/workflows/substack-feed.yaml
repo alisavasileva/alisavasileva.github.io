@@ -1,0 +1,56 @@
+name: Update Substack feed
+
+# Saves https://alisavasileva.substack.com/feed to public/substack-feed.xml
+# once a day, so the site can load it without cross-origin requests.
+
+on:
+  schedule:
+    - cron: '7 18 * * *' # daily, around 18:00 UTC (off the hour: :00 is GitHub's busiest slot)
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the updated feed
+  actions: write # start the Deploy workflow
+
+concurrency: substack-feed
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch feed
+        run: |
+          curl -fsSL --retry 3 https://alisavasileva.substack.com/feed -o feed.tmp
+          grep -q '<rss' feed.tmp
+          # lastBuildDate changes on every request: drop it so the file only
+          # changes when the posts do.
+          sed -E 's#<lastBuildDate>[^<]*</lastBuildDate>##' feed.tmp > public/substack-feed.xml
+          rm feed.tmp
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain -- public/substack-feed.xml)" ]; then
+            echo "Feed unchanged."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add public/substack-feed.xml
+          git commit -m "Update Substack feed"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN don't trigger other workflows, so the
+      # push above won't start Deploy on its own. workflow_dispatch is the
+      # exception GitHub allows.
+      - name: Deploy
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run main.yaml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

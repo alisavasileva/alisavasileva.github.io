@@ -1,0 +1,25 @@
+/* Handwritten display font used for the name in the /new redesign. */
+@font-face {
+  font-family: 'Koza';
+  src: local('Koza'), local('Koza-Regular');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Page content in the /new redesign fades in over the background canvas. */
+@keyframes newFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes newFadeIn {
+    from {
+      opacity: 1;
+    }
+  }
+}

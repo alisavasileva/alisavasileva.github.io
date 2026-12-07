@@ -30,3 +30,6 @@ Thumbs.db
 ## Panda
 styled-system
 styled-system-studio
+# Full-size media originals: web versions are made by
+# scripts/process-portfolio-media.mjs into public/media
+/portfolio-originals

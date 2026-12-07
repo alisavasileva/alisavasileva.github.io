@@ -43,13 +43,16 @@ export const DogPage: Component<RouteSectionProps> = () => {
   }
   const speed = () => (hasCape() ? 20 : 8)
 
-  Promise.all(allFrames.map(frame => 
-    new Promise<HTMLImageElement>(resolve => {
-      const img = new Image()
-      img.src = frame
-      img.onload = () => resolve(img)
-    }),
-  )).then(() => {
+  Promise.all(
+    allFrames.map(
+      frame =>
+        new Promise<HTMLImageElement>(resolve => {
+          const img = new Image()
+          img.src = frame
+          img.onload = () => resolve(img)
+        }),
+    ),
+  ).then(() => {
     init()
   })
 
@@ -124,10 +127,14 @@ export const DogPage: Component<RouteSectionProps> = () => {
       }
 
       // Keep link within bounds
-      if (link().x < bounds().minX) setLink({ ...link(), x: bounds().maxX - speed() })
-      if (link().x > bounds().maxX) setLink({ ...link(), x: bounds().minX + speed() })
-      if (link().y < bounds().minY) setLink({ ...link(), y: bounds().minY - speed() })
-      if (link().y > bounds().maxY) setLink({ ...link(), y: bounds().maxY + speed() })
+      if (link().x < bounds().minX)
+        setLink({ ...link(), x: bounds().maxX - speed() })
+      if (link().x > bounds().maxX)
+        setLink({ ...link(), x: bounds().minX + speed() })
+      if (link().y < bounds().minY)
+        setLink({ ...link(), y: bounds().minY - speed() })
+      if (link().y > bounds().maxY)
+        setLink({ ...link(), y: bounds().maxY + speed() })
 
       // Add trail
       if (hasCape()) {
