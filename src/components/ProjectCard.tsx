@@ -5,7 +5,8 @@ import { A } from '@solidjs/router'
 
 export const ProjectCard: Component<{ project: Project }> = props => {
   const company = createMemo(() => Companies[props.project.company])
-  const url = () => props.project.externalLink ?? `/case/${props.project.id}`
+  const url = () =>
+    props.project.externalLink ?? `/old/case/${props.project.id}`
   const target = () => (props.project.externalLink ? '_blank' : '_self')
 
   return (

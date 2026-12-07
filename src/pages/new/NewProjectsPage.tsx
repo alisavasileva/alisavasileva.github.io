@@ -5,7 +5,7 @@ import { CardRow, CardRowItem, RowCard } from '@/components/new/CardRow'
 import { PageTitle } from '@/components/new/PageTitle'
 import { NewProjects } from '@/data/newProjects'
 
-// /new/projects: the projects in a CardRow, like /new/writings.
+// /projects: the projects in a CardRow, like /writings.
 export const NewProjectsPage: Component = () => {
   const [scrollbar, setScrollbar] = createSignal(0)
 

@@ -1,4 +1,4 @@
-// Projects listed on /new/projects.
+// Projects listed on /projects.
 export interface NewProject {
   title: string
   description: string

@@ -32,12 +32,12 @@ export const LifePage: Component = () => {
       style={{ '--offset': offset() + 'px' }}
     >
       <div class={cx(styles.posters, styles.link)}>
-        <A class={styles.linkText} href="/posters">
+        <A class={styles.linkText} href="/old/posters">
           POSTERS
         </A>
       </div>
       <div class={cx(styles.photography, styles.link)}>
-        <A class={styles.linkText} href="/photography">
+        <A class={styles.linkText} href="/old/photography">
           PHOTOGRAPHY
         </A>
       </div>
@@ -51,14 +51,14 @@ export const LifePage: Component = () => {
         class={styles.dog}
         src="/dog/link1.png"
         alt="Click my dog!"
-        onClick={() => navigate('/dog')}
+        onClick={() => navigate('/old/dog')}
       />
       <img
         class={styles.picture}
         src="/alisa.jpg"
         alt="Me sitting on some steps"
         style={{
-          'background-image': `url(data:image/jpg;base64,${AlisaThumbnailBase64})`
+          'background-image': `url(data:image/jpg;base64,${AlisaThumbnailBase64})`,
         }}
       />
     </Section>

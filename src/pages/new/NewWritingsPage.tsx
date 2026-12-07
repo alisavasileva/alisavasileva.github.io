@@ -26,7 +26,7 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
   year: 'numeric',
 })
 
-// /new/writings: English posts from Alisa's Substack in a CardRow, ending
+// /writings: English posts from Alisa's Substack in a CardRow, ending
 // with a note leading to the rest on Substack.
 export const NewWritingsPage: Component = () => {
   const [posts] = createResource(fetchEnglishPosts)

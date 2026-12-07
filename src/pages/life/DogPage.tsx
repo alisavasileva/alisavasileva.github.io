@@ -235,8 +235,8 @@ License: CC BY`)
     <div class={styles.page}>
       <div class={styles.header}>
         <PageNavigation
-          back={() => navigate('/life')}
-          next={() => navigate('/posters')}
+          back={() => navigate('/old/life')}
+          next={() => navigate('/old/posters')}
           backText="Back"
           nextText="Posters"
           ref={headerRef}

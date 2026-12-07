@@ -1,4 +1,4 @@
-// Tiles on /new/art-and-craft, from the Figma frame "portfolio 27_art and
+// Tiles on /art-and-craft, from the Figma frame "portfolio 27_art and
 // craft" (1440 wide; y measured from the top of the frame, header included).
 // Listed bottom to top, as they overlap in the design.
 
@@ -28,7 +28,7 @@ export const ArtAndCraftTiles: ArtAndCraftTile[] = [
   {
     // Figma layer "IMG_8483 1"
     slug: 'clay',
-    href: '/new/art-and-craft/clay-and-ceramics',
+    href: '/art-and-craft/clay-and-ceramics',
     label: ['clay', 'and', 'ceramic'],
     labelColor: 'white',
     x: 951,
@@ -47,7 +47,7 @@ export const ArtAndCraftTiles: ArtAndCraftTile[] = [
   {
     // Figma layer "all forms of art 1"
     slug: 'painting',
-    href: '/new/art-and-craft/painting-and-sketch',
+    href: '/art-and-craft/painting-and-sketch',
     label: ['painting', 'and', 'sketch'],
     labelColor: 'black',
     x: 778,
@@ -66,7 +66,7 @@ export const ArtAndCraftTiles: ArtAndCraftTile[] = [
   {
     // Figma layer "IMG_0807 1"
     slug: 'textile',
-    href: '/new/art-and-craft/textile',
+    href: '/art-and-craft/textile',
     label: ['textile'],
     labelColor: 'white',
     x: 382,
@@ -85,7 +85,7 @@ export const ArtAndCraftTiles: ArtAndCraftTile[] = [
   {
     // Figma layer "IMG_7743 1"
     slug: 'wood',
-    href: '/new/art-and-craft/wood',
+    href: '/art-and-craft/wood',
     label: ['wood'],
     labelColor: 'white',
     x: 412,

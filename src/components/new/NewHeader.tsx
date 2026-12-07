@@ -7,7 +7,7 @@ import { Eye } from './Eye'
 export const NewHeader: Component = () => (
   <>
     <header class={styles.header}>
-      <A href="/new" class={styles.name}>
+      <A href="/" class={styles.name}>
         alisa vasileva
       </A>
       <div class={styles.roles}>

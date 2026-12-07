@@ -82,7 +82,7 @@ export const ProjectHeader: Component<ProjectHeaderProps> = props => {
       p => p.id === props.project.id,
     )
     const next = fullyFilteredProjects[index + 1] ?? fullyFilteredProjects[0]
-    return { path: `/case/${next.id}`, text: next.name }
+    return { path: `/old/case/${next.id}`, text: next.name }
   })
 
   const handleTabChange = (tab: string) => {
@@ -101,7 +101,7 @@ export const ProjectHeader: Component<ProjectHeaderProps> = props => {
     <>
       <header class={styles.header} ref={headerRef}>
         <PageNavigation
-          back={() => navigate('/')}
+          back={() => navigate('/old')}
           next={() => navigate(next().path)}
           backText="Cases"
           nextText={next().text}

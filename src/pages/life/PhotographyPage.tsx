@@ -12,8 +12,8 @@ export const PhotographyPage: Component<RouteSectionProps> = () => {
     <div class={styles.page}>
       <div class={styles.header}>
         <PageNavigation
-          back={() => navigate('/life')}
-          next={() => navigate('/dog')}
+          back={() => navigate('/old/life')}
+          next={() => navigate('/old/dog')}
           backText="Back"
           nextText="Dog"
           ref={headerRef}

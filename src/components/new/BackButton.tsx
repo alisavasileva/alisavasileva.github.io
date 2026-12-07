@@ -2,12 +2,12 @@ import { Component } from 'solid-js'
 import { A } from '@solidjs/router'
 import { css } from '@style/css'
 
-// The way back from a sub page (to /new unless given href): a white box with
+// The way back from a sub page (home unless given href): a white box with
 // a solid red shadow, fixed to the bottom left of the window. A page can lift
 // it, e.g. above a horizontal scrollbar, by setting --back-button-offset on
 // an ancestor.
 export const BackButton: Component<{ href?: string }> = props => (
-  <A href={props.href ?? '/new'} class={styles.back}>
+  <A href={props.href ?? '/'} class={styles.back}>
     <img src="/new/back-arrow.svg" alt="" width="34.9535" height="18.3056" />
     back
   </A>

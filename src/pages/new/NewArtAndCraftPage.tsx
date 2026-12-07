@@ -5,7 +5,7 @@ import { BackButton } from '@/components/new/BackButton'
 import { Eye } from '@/components/new/Eye'
 import { ArtAndCraftTile, ArtAndCraftTiles } from '@/data/newArtAndCraft'
 
-// /new/art-and-craft, from the Figma frame "portfolio 27_art and craft",
+// /art-and-craft, from the Figma frame "portfolio 27_art and craft",
 // fitted to the window so the page never scrolls.
 //
 // From lg up: the title sits where the design has it (design px × --uw,

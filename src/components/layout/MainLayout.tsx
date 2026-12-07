@@ -9,15 +9,16 @@ import { Section } from '../ui/Section'
 export const MainLayout: Component<RouteSectionProps> = props => {
   const location = useLocation()
   const tabs = [
-    { id: '', path: '/', name: 'Cases' },
-    { id: 'products', path: '/products', name: 'Products' },
-    { id: 'experience', path: '/experience', name: 'Experience' },
-    { id: 'life', path: '/life', name: 'Life' },
-    { id: 'cv', path: '/cv', name: 'CV' },
+    { id: '', path: '/old', name: 'Cases' },
+    { id: 'products', path: '/old/products', name: 'Products' },
+    { id: 'experience', path: '/old/experience', name: 'Experience' },
+    { id: 'life', path: '/old/life', name: 'Life' },
+    { id: 'cv', path: '/old/cv', name: 'CV' },
   ] as const satisfies Tab[]
 
   const [activeTab, setActiveTab] = createSignal<string | undefined>(
-    tabs.findLast(tab => (location.pathname || '/').startsWith(tab.path))?.id,
+    tabs.findLast(tab => (location.pathname || '/old').startsWith(tab.path))
+      ?.id,
   )
 
   return (

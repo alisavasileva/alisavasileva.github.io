@@ -4,7 +4,7 @@ import { css } from '@style/css'
 import { BackButton } from '@/components/new/BackButton'
 import { Eye } from '@/components/new/Eye'
 
-// /new/mentoring-and-workshops, laid out like /new/art-and-craft: the
+// /mentoring-and-workshops, laid out like /art-and-craft: the
 // handwritten title, then a collage of photo tiles leading to each gallery,
 // fitted to the window so the page never scrolls.
 //
@@ -29,7 +29,7 @@ interface Tile {
 // Listed bottom to top, as they overlap.
 const TILES: Tile[] = [
   {
-    href: '/new/mentoring-and-workshops/lino-with-classmates',
+    href: '/mentoring-and-workshops/lino-with-classmates',
     label: ['lino with', 'classmates'],
     labelColor: 'black',
     // A carved cat block beside its print.
@@ -42,7 +42,7 @@ const TILES: Tile[] = [
     labelY: 270,
   },
   {
-    href: '/new/mentoring-and-workshops/lino-with-friends',
+    href: '/mentoring-and-workshops/lino-with-friends',
     label: ['lino with', 'friends'],
     labelColor: 'black',
     // A blue bunny printed on a T-shirt.

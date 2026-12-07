@@ -10,7 +10,7 @@ import {
 import { ScatterSliders } from '@/components/new/ScatterSliders'
 import { Gallery, galleryItems } from '@/data/newGalleries'
 
-// A page of the /new portfolio showing one gallery (see newGalleries.ts) as
+// A page of the new portfolio showing one gallery (see newGalleries.ts) as
 // scattered photos, with sliders to rearrange them.
 export const NewGalleryPage: Component<{ gallery: Gallery }> = props => {
   const [settings, setSettings] = createStore({ ...DefaultScatterSettings })

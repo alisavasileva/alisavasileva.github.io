@@ -12,8 +12,8 @@ export const PostersPage: Component<RouteSectionProps> = () => {
     <>
       <div class={styles.header}>
         <PageNavigation
-          back={() => navigate('/life')}
-          next={() => navigate('/photography')}
+          back={() => navigate('/old/life')}
+          next={() => navigate('/old/photography')}
           backText="Back"
           nextText="Photography"
           ref={headerRef}

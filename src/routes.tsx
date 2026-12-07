@@ -1,4 +1,4 @@
-import { Navigate, RouteDefinition } from '@solidjs/router'
+import { Navigate, RouteDefinition, RouteSectionProps } from '@solidjs/router'
 import { CasesPage } from '@/pages/CasesPage'
 import { ProductsPage } from '@/pages/ProductsPage'
 import { ExperiencePage } from '@/pages/ExperiencePage'
@@ -21,13 +21,55 @@ import { NewMentoringPage } from './pages/new/NewMentoringPage'
 import { Galleries } from './data/newGalleries'
 import { NewLayout } from './components/layout/NewLayout'
 
+// Links people may have kept to the old site, from before it moved under /old.
+// (/photography and /posters aren't here: /photography is the new site's.)
+const OLD_SITE_PATHS = ['/case/:id', '/products', '/experience', '/life', '/cv']
+
 export const routes: RouteDefinition[] = [
+  // The new site, at the root.
   {
-    path: '/case/:id',
+    path: '/',
+    component: NewLayout,
+    children: [
+      { path: '/', component: NewHomePage },
+      { path: '/projects', component: NewProjectsPage },
+      { path: '/photography', component: NewPhotographyPage },
+      // Only posters so far, so straight to them.
+      {
+        path: '/digital-art',
+        component: () => <Navigate href="/digital-art/posters" />,
+      },
+      { path: '/art-and-craft', component: NewArtAndCraftPage },
+      { path: '/writings', component: NewWritingsPage },
+      { path: '/mentoring-and-workshops', component: NewMentoringPage },
+      ...Galleries.map(gallery => ({
+        path: `/${gallery.path}`,
+        component: () => <NewGalleryPage gallery={gallery} />,
+      })),
+      { path: '/:section', component: NewSectionPage },
+    ],
+  },
+  // It used to live at /new.
+  {
+    path: ['/new', '/new/*rest'],
+    component: (props: RouteSectionProps) => (
+      <Navigate href={`/${props.params.rest ?? ''}`} />
+    ),
+  },
+  ...OLD_SITE_PATHS.map(path => ({
+    path,
+    component: (props: RouteSectionProps) => (
+      <Navigate href={`/old${props.location.pathname}`} />
+    ),
+  })),
+
+  // The old site, under /old.
+  {
+    path: '/old/case/:id',
     component: CasesLayout,
   },
   {
-    path: '/',
+    path: '/old',
     component: MainLayout,
     children: [
       { path: '/', component: CasesPage },
@@ -39,37 +81,15 @@ export const routes: RouteDefinition[] = [
     ],
   },
   {
-    path: '/posters',
+    path: '/old/posters',
     component: PostersPage,
   },
   {
-    path: '/photography',
+    path: '/old/photography',
     component: PhotographyPage,
   },
   {
-    path: '/dog',
+    path: '/old/dog',
     component: DogPage,
-  },
-  {
-    path: '/new',
-    component: NewLayout,
-    children: [
-      { path: '/', component: NewHomePage },
-      { path: '/projects', component: NewProjectsPage },
-      { path: '/photography', component: NewPhotographyPage },
-      // Only posters so far, so straight to them.
-      {
-        path: '/digital-art',
-        component: () => <Navigate href="/new/digital-art/posters" />,
-      },
-      { path: '/art-and-craft', component: NewArtAndCraftPage },
-      { path: '/writings', component: NewWritingsPage },
-      { path: '/mentoring-and-workshops', component: NewMentoringPage },
-      ...Galleries.map(gallery => ({
-        path: `/${gallery.path}`,
-        component: () => <NewGalleryPage gallery={gallery} />,
-      })),
-      { path: '/:section', component: NewSectionPage },
-    ],
   },
 ]

@@ -10,14 +10,14 @@ import { BackgroundDevPanel } from '@/components/new/BackgroundDevPanel'
 import { scribbleAnchor } from '@/components/new/scribbleAnchor'
 
 /**
- * Shared shell for the /new redesign: the fixed header and the animated
+ * Shared shell for the new site: the fixed header and the animated
  * background canvas stay mounted across pages. On the home page the canvas is
  * full colour and follows the mouse; on any sub page it washes out to a pale
  * monochrome and stops reacting to the pointer.
  */
 export const NewLayout: Component<RouteSectionProps> = props => {
   const location = useLocation()
-  const onHome = () => location.pathname.replace(/\/+$/, '') === '/new'
+  const onHome = () => location.pathname.replace(/\/+$/, '') === ''
 
   const [background, setBackground] = createStore<BackgroundSettings>({
     vibrance: true,

@@ -8,6 +8,7 @@ import {
 } from 'solid-js'
 import { css } from '@style/css'
 import { seededBetween } from '@/utils/seededRandom'
+import { cutBottomPolygon, CutShape } from './CutShape'
 
 // One horizontal row of cards, as on /new/writings and /new/projects: it fills
 // the page under the title down to the bottom (its scrollbar flush with it),
@@ -92,50 +93,58 @@ interface RowCardProps {
   linkLabel: string
 }
 
-/** A white card linking out: image, title, description and a red link. */
+/**
+ * A white card linking out: image, title, description and a red link, cut to
+ * a slightly irregular polygon seeded by its link (see CutShape).
+ */
 export const RowCard: Component<RowCardProps> = props => (
-  <a
-    href={props.href}
-    target="_blank"
-    rel="noopener noreferrer"
-    class={styles.card}
-  >
-    <Show when={props.image}>
-      <img
-        src={props.image}
-        alt={props.imageAlt ?? ''}
-        loading="lazy"
-        class={styles.image}
-      />
-    </Show>
-    <div class={styles.body}>
-      <Show when={props.meta}>
-        <span class={styles.meta}>{props.meta}</span>
+  <CutShape seed={props.href}>
+    <a
+      href={props.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={styles.card}
+    >
+      <Show when={props.image}>
+        <img
+          src={props.image}
+          alt={props.imageAlt ?? ''}
+          loading="lazy"
+          class={styles.image}
+          style={{ 'clip-path': cutBottomPolygon(props.href) }}
+        />
       </Show>
-      <h2 class={styles.name}>{props.title}</h2>
-      <p class={styles.description}>{props.description}</p>
-      <span class={styles.link}>{props.linkLabel} ↗</span>
-    </div>
-  </a>
+      <div class={styles.body}>
+        <Show when={props.meta}>
+          <span class={styles.meta}>{props.meta}</span>
+        </Show>
+        <h2 class={styles.name}>{props.title}</h2>
+        <p class={styles.description}>{props.description}</p>
+        <span class={styles.link}>{props.linkLabel} ↗</span>
+      </div>
+    </a>
+  </CutShape>
 )
 
 /** The handwritten note at the end of a row, e.g. "read more on substack". */
 export const RowMoreCard: Component<{ href: string; text: string }> = props => (
-  <a
-    href={props.href}
-    target="_blank"
-    rel="noopener noreferrer"
-    class={styles.more}
-  >
-    <span class={styles.moreText}>{props.text}</span>
-    <img
-      src="/new/arrow.svg"
-      alt=""
-      width="26.3469"
-      height="23.2846"
-      class={styles.moreArrow}
-    />
-  </a>
+  <CutShape seed={props.href}>
+    <a
+      href={props.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={styles.more}
+    >
+      <span class={styles.moreText}>{props.text}</span>
+      <img
+        src="/new/arrow.svg"
+        alt=""
+        width="26.3469"
+        height="23.2846"
+        class={styles.moreArrow}
+      />
+    </a>
+  </CutShape>
 )
 
 // A small random tilt and nudge per card, as CSS variables the card's
@@ -235,17 +244,8 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     background: 'white',
-    borderRadius: '8px',
     overflow: 'hidden',
-    boxShadow: '0 2.81px 8.43px 0 #0000001A, 0 0 2.81px 0 #00000014',
-    transition: 'box-shadow 0.25s ease',
-    _hover: {
-      boxShadow: '0 8px 22px 0 #00000026, 0 0 2.81px 0 #00000014',
-    },
-    _focusVisible: {
-      outline: '2px solid #FF0000',
-      outlineOffset: '3px',
-    },
+    _focusVisible: { outline: 'none' },
   }),
   image: css({
     display: 'block',
@@ -258,7 +258,9 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     gap: 'max(8px, 2.667cqw)',
-    padding: 'max(14px, 5.333cqw)',
+    // Wider at the sides and bottom than CutShape's cut (CUT_X, CUT_Y), so
+    // the text is never cut.
+    padding: 'max(14px, 5.333cqw) max(36px, 12cqw) max(36px, 12cqw)',
   }),
   meta: css({
     fontSize: 'max(13px, 4.667cqw)',
@@ -283,13 +285,11 @@ const styles = {
     flexDirection: 'column',
     alignItems: 'center',
     gap: '6cqw',
-    padding: '12cqw 8cqw',
+    // Clear of CutShape's cut on every side.
+    padding: '16cqw 14cqw',
     background: 'white',
-    boxShadow: '0 0 0 2px #FF0000',
     textAlign: 'center',
-    transition: 'box-shadow 0.2s ease',
-    _hover: { boxShadow: '0 0 0 3px #FF0000' },
-    _focusVisible: { outline: '2px solid #FF0000', outlineOffset: '4px' },
+    _focusVisible: { outline: 'none' },
   }),
   moreText: css({
     fontFamily: 'Koza, cursive',

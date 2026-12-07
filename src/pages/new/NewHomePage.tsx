@@ -37,7 +37,7 @@ export const NewHomePage: Component = () => (
             const [hovered, setHovered] = createSignal(false)
             return (
               <A
-                href={item.href ?? `/new/${item.slug}`}
+                href={item.href ?? `/${item.slug}`}
                 class={styles.dot}
                 style={{ left: u(item.x + 49), top: u(item.y - HEADER) }}
                 onMouseEnter={() => setHovered(true)}

@@ -4,7 +4,7 @@ import { BackButton } from '@/components/new/BackButton'
 import { Photos } from '@/data/photography'
 import { PhotoViewer } from '@/components/ui/PhotoViewer'
 
-// /new/photography: the old site's photo viewer, filling the space under the
+// /photography: the old site's photo viewer, filling the space under the
 // fixed header. Its light tone frosts the washed-out background canvas
 // instead of darkening it. The back button is the standard one, bottom left;
 // the photo count sits bottom right.

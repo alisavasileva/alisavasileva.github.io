@@ -1,9 +1,9 @@
-// Red-dot navigation for the /new redesign (Figma "portfolio 26", node 702:22774).
+// Red-dot navigation for the new site (Figma "portfolio 26", node 702:22774).
 // x/y are the top-left of each 98×56 dot instance in the 1440px-wide frame.
 export interface NewNavItem {
   slug: string
   label: string
-  /** Where the dot leads, if not /new/<slug>. */
+  /** Where the dot leads, if not /<slug>. */
   href?: string
   x: number
   y: number
@@ -24,7 +24,7 @@ export const NewNav: NewNavItem[] = [
     label: 'digital art',
     // Straight to the posters until there's more digital art (UI/UX) to
     // group with them.
-    href: '/new/digital-art/posters',
+    href: '/digital-art/posters',
     x: 1092,
     y: 523,
   },
