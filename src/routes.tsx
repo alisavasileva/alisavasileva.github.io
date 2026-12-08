@@ -18,6 +18,7 @@ import { NewArtAndCraftPage } from './pages/new/NewArtAndCraftPage'
 import { NewWritingsPage } from './pages/new/NewWritingsPage'
 import { NewGalleryPage } from './pages/new/NewGalleryPage'
 import { NewMentoringPage } from './pages/new/NewMentoringPage'
+import { NewTypographyPage } from './pages/new/NewTypographyPage'
 import { Galleries } from './data/newGalleries'
 import { NewLayout } from './components/layout/NewLayout'
 
@@ -42,6 +43,7 @@ export const routes: RouteDefinition[] = [
       { path: '/art-and-craft', component: NewArtAndCraftPage },
       { path: '/writings', component: NewWritingsPage },
       { path: '/mentoring-and-workshops', component: NewMentoringPage },
+      { path: '/typography', component: NewTypographyPage },
       ...Galleries.map(gallery => ({
         path: `/${gallery.path}`,
         component: () => <NewGalleryPage gallery={gallery} />,

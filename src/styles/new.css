@@ -1,7 +1,9 @@
-/* Handwritten display font used for the name in the /new redesign. */
+/* Koza, a display font Alisa designed for fun, served from public/fonts (and
+   downloadable from /typography). A variable font with one axis, wdth 0–100:
+   Figma's "Regular" is wdth 0, "Middle" wdth 50. */
 @font-face {
   font-family: 'Koza';
-  src: local('Koza'), local('Koza-Regular');
+  src: url('/fonts/KozaVF.ttf') format('truetype');
   font-weight: 400;
   font-display: swap;
 }

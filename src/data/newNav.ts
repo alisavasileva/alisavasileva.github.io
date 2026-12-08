@@ -64,6 +64,14 @@ export const NewNav: NewNavItem[] = [
     y: 658,
     mobile: { x: 26, y: 61 },
   },
+  // Not in the Figma frame: added for Alisa's fonts.
+  {
+    slug: 'typography',
+    label: 'typography',
+    x: 230,
+    y: 560,
+    mobile: { x: 84, y: 90 },
+  },
 ]
 
 export const NewSocials = [
