@@ -36,6 +36,8 @@ export const NewGalleryPage: Component<{ gallery: Gallery }> = props => {
 const styles = {
   main: css({
     animation: 'newFadeIn 0.6s ease both',
+    // Photos tilted past the sides are cut off rather than widening the page.
+    overflowX: 'clip',
     // Room at the bottom for the sliders and back button, which float.
     paddingBottom: '150px',
     md: { paddingBottom: '96px' },

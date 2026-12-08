@@ -17,9 +17,14 @@ export const NewHeader: Component = () => (
         </span>
         <span>ux/ui designer</span>
       </div>
-      <div class={styles.eyes}>
-        <Eye size="30px" dodge={false} />
-        <Eye size="30px" dodge={false} />
+      {/* The eyes sit in the space left between the text and the socials,
+          42% of the way along (where the design has them at 1440px), so they
+          never overlap either. */}
+      <div class={styles.eyeSpace}>
+        <div class={styles.eyes}>
+          <Eye size="30px" dodge={false} />
+          <Eye size="30px" dodge={false} />
+        </div>
       </div>
       <nav class={styles.socials}>
         <For each={NewSocials}>
@@ -93,13 +98,17 @@ const styles = {
       maxWidth: 'none',
     },
   }),
+  eyeSpace: css({
+    flex: 1,
+    minWidth: 0,
+    display: 'grid',
+    gridTemplateColumns: 'minmax(16px, 42fr) auto minmax(16px, 58fr)',
+    hideBelow: 'md',
+  }),
   eyes: css({
-    position: 'absolute',
-    left: 'calc(821 * var(--u))',
-    top: '6px',
+    gridColumn: 2,
     display: 'flex',
     gap: '15px',
-    hideBelow: 'md',
   }),
   socials: css({
     display: 'flex',

@@ -7,17 +7,38 @@ export interface NewNavItem {
   href?: string
   x: number
   y: number
+  /** Where it goes on phones, in % of the page under the header. */
+  mobile: { x: number; y: number }
 }
 
 export const NewNav: NewNavItem[] = [
-  { slug: 'writings', label: 'writings', x: 193, y: 386 },
-  { slug: 'photography', label: 'photography', x: 416, y: 377 },
-  { slug: 'projects', label: 'projects', x: 851, y: 282 },
+  {
+    slug: 'writings',
+    label: 'writings',
+    x: 193,
+    y: 386,
+    mobile: { x: 24, y: 21 },
+  },
+  {
+    slug: 'photography',
+    label: 'photography',
+    x: 416,
+    y: 377,
+    mobile: { x: 30, y: 40 },
+  },
+  {
+    slug: 'projects',
+    label: 'projects',
+    x: 851,
+    y: 282,
+    mobile: { x: 72, y: 32 },
+  },
   {
     slug: 'mentoring-and-workshops',
     label: 'mentoring & workshops',
     x: 1056,
     y: 268,
+    mobile: { x: 60, y: 51 },
   },
   {
     slug: 'digital-art',
@@ -27,9 +48,22 @@ export const NewNav: NewNavItem[] = [
     href: '/digital-art/posters',
     x: 1092,
     y: 523,
+    mobile: { x: 72, y: 70 },
   },
-  { slug: 'more', label: 'more', x: 1229, y: 477 },
-  { slug: 'art-and-craft', label: 'art & craft', x: 550, y: 658 },
+  {
+    slug: 'more',
+    label: 'more',
+    x: 1229,
+    y: 477,
+    mobile: { x: 36, y: 81 },
+  },
+  {
+    slug: 'art-and-craft',
+    label: 'art & craft',
+    x: 550,
+    y: 658,
+    mobile: { x: 26, y: 61 },
+  },
 ]
 
 export const NewSocials = [

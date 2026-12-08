@@ -143,7 +143,8 @@ const styles = {
     lineHeight: 'normal',
     color: '#FF0000',
     whiteSpace: 'nowrap',
-    fontSize: '36px',
+    // Fits a phone's width on one line.
+    fontSize: 'min(36px, 8.4vw)',
     lg: {
       left: uw(100),
       top: uw(61 - HEADER),
